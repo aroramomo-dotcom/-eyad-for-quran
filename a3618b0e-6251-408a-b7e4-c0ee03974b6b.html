@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b -->
+<html lang="en" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyad for Quran - Listen &amp; Reflect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --primary-dark: #2c5aa0;
+            --primary-light: #87ceeb;
+            --gold: #f5a623;
+            --gold-light: #f7c948;
+            --cream: #f0f7ff;
+            --white: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --shadow: 0 4px 20px rgba(74, 144, 226, 0.12);
+            --shadow-hover: 0 12px 40px rgba(74, 144, 226, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(44, 90, 160, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(245, 166, 35, 0.2);
+            transition: all 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--gold-light); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary-dark);
+            border-color: var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(245, 166, 35, 0.1);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .player-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 30px rgba(74, 144, 226, 0.15);
+            z-index: 999;
+            padding: 1rem 0;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .player-wrapper.active {
+            transform: translateY(0);
+        }
+
+        .player-bar {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .player-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .player-info h4 {
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin-bottom: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .control-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cream);
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover { background: var(--primary); color: white; }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .play-btn {
+            width: 52px; height: 52px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .play-btn:hover { background: var(--gold); color: var(--primary-dark); transform: scale(1.05); }
+
+        .progress-area {
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e8f0;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #e0e8f0;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .close-player {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .close-player:hover { color: var(--primary-dark); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .reciters-section { padding: 5rem 0; }
+
+        .reciters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .reciter-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(74, 144, 226, 0.08);
+            position: relative;
+        }
+
+        .reciter-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .reciter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .reciter-card:hover::before { transform: scaleX(1); }
+
+        .reciter-card.active {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 30px rgba(245, 166, 35, 0.3);
+        }
+
+        .reciter-header {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reciter-header::after {
+            content: '♪';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            color: white;
+        }
+
+        .reciter-avatar {
+            width: 90px; height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1;
+            border: 3px solid var(--gold);
+        }
+
+        .reciter-body { padding: 1.75rem; }
+
+        .reciter-name {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .reciter-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            background: rgba(245, 166, 35, 0.15);
+            color: var(--gold);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .reciter-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .reciter-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-listen {
+            background: var(--primary);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-listen:hover { background: var(--primary-dark); }
+
+        .btn-listen.loading {
+            background: var(--gold);
+            color: var(--primary-dark);
+            cursor: wait;
+        }
+
+        .btn-fav {
+            background: var(--cream);
+            color: var(--text-light);
+            width: 40px;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .btn-fav:hover { background: #ffebee; color: #e53935; }
+
+        .btn-fav.active { background: #ffebee; color: #e53935; }
+
+        .surahs-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .surahs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .surah-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--cream);
+            border-radius: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .surah-item:hover {
+            background: white;
+            border-color: var(--gold);
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .surah-item.active {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .surah-number {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .surah-info { flex: 1; }
+
+        .surah-info h4 {
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .surah-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .surah-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+        }
+
+        .prayer-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prayer-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 C20 0 0 20 0 50s20 50 50 50 50-20 50-50S80 0 50 0zm0 90c-22 0-40-18-40-40s18-40 40-40 40 18 40 40-18 40-40 40z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .prayer-section .section-header h2 { color: white; }
+        .prayer-section .section-header p { color: rgba(255,255,255,0.8); }
+
+        .prayer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .prayer-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 1.75rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .prayer-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .prayer-card.active {
+            background: rgba(245, 166, 35, 0.25);
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(245, 166, 35, 0.3);
+        }
+
+        .prayer-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+        .prayer-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .prayer-time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .verse-section {
+            padding: 5rem 0;
+            text-align: center;
+            background: var(--cream);
+        }
+
+        .verse-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .verse-box::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .verse-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            line-height: 2;
+            direction: rtl;
+        }
+
+        .verse-translation {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .verse-ref {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-bottom: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul { list-style: none; }
+
+        .footer-links li { margin-bottom: 0.75rem; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            top: 90px;
+            right: 2rem;
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 350px;
+        }
+
+        .toast.show { transform: translateX(0); }
+
+        .toast.error { background: #c62828; }
+
+        .toast.success { background: var(--primary-dark); }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0; right: 0;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active { display: flex; }
+
+            .menu-btn { display: block; }
+
+            .hero h1 { font-size: 2rem; }
+            .hero-arabic { font-size: 1.8rem; }
+
+            .player-bar { flex-direction: column; text-align: center; }
+            .progress-area { width: 100%; }
+            .volume-control { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .btn-group { flex-direction: column; align-items: center; }
+
+            body { padding-bottom: 180px; }
+        }
+    </style>
+<!--<base target="_blank">--><base href="." target="_blank">
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#" class="logo">
+                    <div class="logo-icon">☪</div>
+                    Eyad for Quran
+                </a>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#home">Home</a></li>
+                    <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#reciters">Reciters</a></li>
+                    <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#surahs">Surahs</a></li>
+                    <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#prayer">Prayer Times</a></li>
+                    <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#verse">Daily Verse</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <h1>The Divine Word</h1>
+                <p>Experience the beauty of the Holy Quran through the voices of the world's most renowned reciters. Let every verse touch your soul.</p>
+                <div class="btn-group">
+                    <a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#reciters" class="btn btn-primary">▶ Start Listening</a>
+                    <a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#surahs" class="btn btn-outline">📖 Browse Surahs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reciters-section" id="reciters">
+        <div class="container">
+            <div class="section-header fade-in visible">
+                <h2>Distinguished Reciters</h2>
+                <div class="divider"></div>
+                <p>The most beloved voices in the Islamic world, chosen for their mastery of Tajweed and moving delivery</p>
+            </div>
+
+            <div class="reciters-grid">
+                <div class="reciter-card fade-in" data-reciter="alafasy" data-name="Mishary Rashid Alafasy" data-edition="ar.alafasy">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Mishary Rashid Alafasy</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Kuwait</span>
+                            <span class="badge">Modern</span>
+                        </div>
+                        <p class="reciter-desc">One of the most popular Quran reciters worldwide. His emotional and melodious style touches millions of hearts daily.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;alafasy&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reciter-card fade-in" data-reciter="sudais" data-name="Abdul Rahman Al-Sudais" data-edition="ar.abdurrahmaansudais">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Abdul Rahman Al-Sudais</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Makkah</span>
+                            <span class="badge">Imam</span>
+                        </div>
+                        <p class="reciter-desc">Imam of the Grand Mosque in Makkah. His powerful voice is recognized by Muslims across every corner of the globe.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;sudais&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reciter-card fade-in" data-reciter="maher" data-name="Maher Al-Muaiqly" data-edition="ar.mahermuaiqly">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Maher Al-Muaiqly</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Makkah</span>
+                            <span class="badge">Tajweed</span>
+                        </div>
+                        <p class="reciter-desc">Imam of the Grand Mosque in Makkah. Beautiful voice with precise Tajweed rules that inspire deep reflection.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;maher&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reciter-card fade-in" data-reciter="shuraim" data-name="Saud Al-Shuraim" data-edition="ar.saoodshuraym">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Saud Al-Shuraim</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Makkah</span>
+                            <span class="badge">Classical</span>
+                        </div>
+                        <p class="reciter-desc">Former Imam of the Grand Mosque. Known for his unique and deeply traditional recitation style that echoes heritage.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;shuraim&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reciter-card fade-in" data-reciter="jibreel" data-name="Muhammad Jibreel" data-edition="ar.muhammadjibreel">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Muhammad Jibreel</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Egypt</span>
+                            <span class="badge">Emotional</span>
+                        </div>
+                        <p class="reciter-desc">Known for deeply emotional and heartfelt recitations that bring tears and soften the hardest of hearts.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;jibreel&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reciter-card fade-in" data-reciter="basit" data-name="Abdul Basit Abdus Samad" data-edition="ar.abdulsamad">
+                    <div class="reciter-header">
+                        <div class="reciter-avatar">🎙</div>
+                    </div>
+                    <div class="reciter-body">
+                        <h3 class="reciter-name">Abdul Basit Abdus Samad</h3>
+                        <div class="reciter-meta">
+                            <span class="badge">Egypt</span>
+                            <span class="badge">Legend</span>
+                        </div>
+                        <p class="reciter-desc">The legendary reciter whose golden voice defined an era. Universally considered among the greatest in history.</p>
+                        <div class="reciter-actions">
+                            <button class="btn-small btn-listen" onclick="playReciter(&#39;basit&#39;)">
+                                <span class="btn-text">▶ Listen</span>
+                            </button>
+                            <button class="btn-small btn-fav" onclick="toggleFav(this)">♡</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="surahs-section" id="surahs">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Surah Collection</h2>
+                <div class="divider"></div>
+                <p>All 114 Surahs — Select any to play as one continuous audio</p>
+            </div>
+
+            <div class="surahs-grid">
+                <div class="surah-item fade-in" data-surah="1" data-name="Al-Fatiha" onclick="playSurah(1)">
+                    <div class="surah-number">1</div>
+                    <div class="surah-info">
+                        <h4>Al-Fatiha</h4>
+                        <span>الفاتحة • 7 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الفاتحة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="2" data-name="Al-Baqarah" onclick="playSurah(2)">
+                    <div class="surah-number">2</div>
+                    <div class="surah-info">
+                        <h4>Al-Baqarah</h4>
+                        <span>البقرة • 286 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">البقرة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="3" data-name="Aali Imran" onclick="playSurah(3)">
+                    <div class="surah-number">3</div>
+                    <div class="surah-info">
+                        <h4>Aali Imran</h4>
+                        <span>آل عمران • 200 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">آل عمران</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="4" data-name="An-Nisa" onclick="playSurah(4)">
+                    <div class="surah-number">4</div>
+                    <div class="surah-info">
+                        <h4>An-Nisa</h4>
+                        <span>النساء • 176 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">النساء</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="5" data-name="Al-Ma&#39;idah" onclick="playSurah(5)">
+                    <div class="surah-number">5</div>
+                    <div class="surah-info">
+                        <h4>Al-Ma'idah</h4>
+                        <span>المائدة • 120 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">المائدة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="6" data-name="Al-An&#39;am" onclick="playSurah(6)">
+                    <div class="surah-number">6</div>
+                    <div class="surah-info">
+                        <h4>Al-An'am</h4>
+                        <span>الأنعام • 165 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الأنعام</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="7" data-name="Al-A&#39;raf" onclick="playSurah(7)">
+                    <div class="surah-number">7</div>
+                    <div class="surah-info">
+                        <h4>Al-A'raf</h4>
+                        <span>الأعراف • 206 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الأعراف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="8" data-name="Al-Anfal" onclick="playSurah(8)">
+                    <div class="surah-number">8</div>
+                    <div class="surah-info">
+                        <h4>Al-Anfal</h4>
+                        <span>الأنفال • 75 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الأنفال</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="9" data-name="At-Tawbah" onclick="playSurah(9)">
+                    <div class="surah-number">9</div>
+                    <div class="surah-info">
+                        <h4>At-Tawbah</h4>
+                        <span>التوبة • 129 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">التوبة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="10" data-name="Yunus" onclick="playSurah(10)">
+                    <div class="surah-number">10</div>
+                    <div class="surah-info">
+                        <h4>Yunus</h4>
+                        <span>يونس • 109 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">يونس</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="11" data-name="Hud" onclick="playSurah(11)">
+                    <div class="surah-number">11</div>
+                    <div class="surah-info">
+                        <h4>Hud</h4>
+                        <span>هود • 123 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">هود</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="12" data-name="Yusuf" onclick="playSurah(12)">
+                    <div class="surah-number">12</div>
+                    <div class="surah-info">
+                        <h4>Yusuf</h4>
+                        <span>يوسف • 111 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">يوسف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="13" data-name="Ar-Ra&#39;d" onclick="playSurah(13)">
+                    <div class="surah-number">13</div>
+                    <div class="surah-info">
+                        <h4>Ar-Ra'd</h4>
+                        <span>الرعد • 43 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الرعد</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="14" data-name="Ibrahim" onclick="playSurah(14)">
+                    <div class="surah-number">14</div>
+                    <div class="surah-info">
+                        <h4>Ibrahim</h4>
+                        <span>إبراهيم • 52 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">إبراهيم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="15" data-name="Al-Hijr" onclick="playSurah(15)">
+                    <div class="surah-number">15</div>
+                    <div class="surah-info">
+                        <h4>Al-Hijr</h4>
+                        <span>الحجر • 99 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الحجر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="16" data-name="An-Nahl" onclick="playSurah(16)">
+                    <div class="surah-number">16</div>
+                    <div class="surah-info">
+                        <h4>An-Nahl</h4>
+                        <span>النحل • 128 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">النحل</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="17" data-name="Al-Isra" onclick="playSurah(17)">
+                    <div class="surah-number">17</div>
+                    <div class="surah-info">
+                        <h4>Al-Isra</h4>
+                        <span>الإسراء • 111 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الإسراء</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="18" data-name="Al-Kahf" onclick="playSurah(18)">
+                    <div class="surah-number">18</div>
+                    <div class="surah-info">
+                        <h4>Al-Kahf</h4>
+                        <span>الكهف • 110 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الكهف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="19" data-name="Maryam" onclick="playSurah(19)">
+                    <div class="surah-number">19</div>
+                    <div class="surah-info">
+                        <h4>Maryam</h4>
+                        <span>مريم • 98 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">مريم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="20" data-name="Ta-Ha" onclick="playSurah(20)">
+                    <div class="surah-number">20</div>
+                    <div class="surah-info">
+                        <h4>Ta-Ha</h4>
+                        <span>طه • 135 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">طه</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="21" data-name="Al-Anbiya" onclick="playSurah(21)">
+                    <div class="surah-number">21</div>
+                    <div class="surah-info">
+                        <h4>Al-Anbiya</h4>
+                        <span>الأنبياء • 112 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الأنبياء</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="22" data-name="Al-Hajj" onclick="playSurah(22)">
+                    <div class="surah-number">22</div>
+                    <div class="surah-info">
+                        <h4>Al-Hajj</h4>
+                        <span>الحج • 78 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الحج</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="23" data-name="Al-Mu&#39;minun" onclick="playSurah(23)">
+                    <div class="surah-number">23</div>
+                    <div class="surah-info">
+                        <h4>Al-Mu'minun</h4>
+                        <span>المؤمنون • 118 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المؤمنون</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="24" data-name="An-Nur" onclick="playSurah(24)">
+                    <div class="surah-number">24</div>
+                    <div class="surah-info">
+                        <h4>An-Nur</h4>
+                        <span>النور • 64 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">النور</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="25" data-name="Al-Furqan" onclick="playSurah(25)">
+                    <div class="surah-number">25</div>
+                    <div class="surah-info">
+                        <h4>Al-Furqan</h4>
+                        <span>الفرقان • 77 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الفرقان</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="26" data-name="Ash-Shu&#39;ara" onclick="playSurah(26)">
+                    <div class="surah-number">26</div>
+                    <div class="surah-info">
+                        <h4>Ash-Shu'ara</h4>
+                        <span>الشعراء • 227 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الشعراء</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="27" data-name="An-Naml" onclick="playSurah(27)">
+                    <div class="surah-number">27</div>
+                    <div class="surah-info">
+                        <h4>An-Naml</h4>
+                        <span>النمل • 93 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">النمل</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="28" data-name="Al-Qasas" onclick="playSurah(28)">
+                    <div class="surah-number">28</div>
+                    <div class="surah-info">
+                        <h4>Al-Qasas</h4>
+                        <span>القصص • 88 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القصص</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="29" data-name="Al-Ankabut" onclick="playSurah(29)">
+                    <div class="surah-number">29</div>
+                    <div class="surah-info">
+                        <h4>Al-Ankabut</h4>
+                        <span>العنكبوت • 69 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">العنكبوت</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="30" data-name="Ar-Rum" onclick="playSurah(30)">
+                    <div class="surah-number">30</div>
+                    <div class="surah-info">
+                        <h4>Ar-Rum</h4>
+                        <span>الروم • 60 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الروم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="31" data-name="Luqman" onclick="playSurah(31)">
+                    <div class="surah-number">31</div>
+                    <div class="surah-info">
+                        <h4>Luqman</h4>
+                        <span>لقمان • 34 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">لقمان</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="32" data-name="As-Sajda" onclick="playSurah(32)">
+                    <div class="surah-number">32</div>
+                    <div class="surah-info">
+                        <h4>As-Sajda</h4>
+                        <span>السجدة • 30 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">السجدة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="33" data-name="Al-Ahzab" onclick="playSurah(33)">
+                    <div class="surah-number">33</div>
+                    <div class="surah-info">
+                        <h4>Al-Ahzab</h4>
+                        <span>الأحزاب • 73 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الأحزاب</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="34" data-name="Saba" onclick="playSurah(34)">
+                    <div class="surah-number">34</div>
+                    <div class="surah-info">
+                        <h4>Saba</h4>
+                        <span>سبأ • 54 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">سبأ</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="35" data-name="Fatir" onclick="playSurah(35)">
+                    <div class="surah-number">35</div>
+                    <div class="surah-info">
+                        <h4>Fatir</h4>
+                        <span>فاطر • 45 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">فاطر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="36" data-name="Yaseen" onclick="playSurah(36)">
+                    <div class="surah-number">36</div>
+                    <div class="surah-info">
+                        <h4>Yaseen</h4>
+                        <span>يس • 83 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">يس</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="37" data-name="As-Saffat" onclick="playSurah(37)">
+                    <div class="surah-number">37</div>
+                    <div class="surah-info">
+                        <h4>As-Saffat</h4>
+                        <span>الصافات • 182 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الصافات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="38" data-name="Sad" onclick="playSurah(38)">
+                    <div class="surah-number">38</div>
+                    <div class="surah-info">
+                        <h4>Sad</h4>
+                        <span>ص • 88 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">ص</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="39" data-name="Az-Zumar" onclick="playSurah(39)">
+                    <div class="surah-number">39</div>
+                    <div class="surah-info">
+                        <h4>Az-Zumar</h4>
+                        <span>الزمر • 75 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الزمر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="40" data-name="Ghafir" onclick="playSurah(40)">
+                    <div class="surah-number">40</div>
+                    <div class="surah-info">
+                        <h4>Ghafir</h4>
+                        <span>غافر • 85 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">غافر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="41" data-name="Fussilat" onclick="playSurah(41)">
+                    <div class="surah-number">41</div>
+                    <div class="surah-info">
+                        <h4>Fussilat</h4>
+                        <span>فصلت • 54 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">فصلت</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="42" data-name="Ash-Shura" onclick="playSurah(42)">
+                    <div class="surah-number">42</div>
+                    <div class="surah-info">
+                        <h4>Ash-Shura</h4>
+                        <span>الشورى • 53 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الشورى</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="43" data-name="Az-Zukhruf" onclick="playSurah(43)">
+                    <div class="surah-number">43</div>
+                    <div class="surah-info">
+                        <h4>Az-Zukhruf</h4>
+                        <span>الزخرف • 89 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الزخرف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="44" data-name="Ad-Dukhan" onclick="playSurah(44)">
+                    <div class="surah-number">44</div>
+                    <div class="surah-info">
+                        <h4>Ad-Dukhan</h4>
+                        <span>الدخان • 59 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الدخان</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="45" data-name="Al-Jathiya" onclick="playSurah(45)">
+                    <div class="surah-number">45</div>
+                    <div class="surah-info">
+                        <h4>Al-Jathiya</h4>
+                        <span>الجاثية • 37 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الجاثية</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="46" data-name="Al-Ahqaf" onclick="playSurah(46)">
+                    <div class="surah-number">46</div>
+                    <div class="surah-info">
+                        <h4>Al-Ahqaf</h4>
+                        <span>الأحقاف • 35 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الأحقاف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="47" data-name="Muhammad" onclick="playSurah(47)">
+                    <div class="surah-number">47</div>
+                    <div class="surah-info">
+                        <h4>Muhammad</h4>
+                        <span>محمد • 38 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">محمد</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="48" data-name="Al-Fath" onclick="playSurah(48)">
+                    <div class="surah-number">48</div>
+                    <div class="surah-info">
+                        <h4>Al-Fath</h4>
+                        <span>الفتح • 29 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الفتح</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="49" data-name="Al-Hujurat" onclick="playSurah(49)">
+                    <div class="surah-number">49</div>
+                    <div class="surah-info">
+                        <h4>Al-Hujurat</h4>
+                        <span>الحجرات • 18 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الحجرات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="50" data-name="Qaf" onclick="playSurah(50)">
+                    <div class="surah-number">50</div>
+                    <div class="surah-info">
+                        <h4>Qaf</h4>
+                        <span>ق • 45 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">ق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="51" data-name="Adh-Dhariyat" onclick="playSurah(51)">
+                    <div class="surah-number">51</div>
+                    <div class="surah-info">
+                        <h4>Adh-Dhariyat</h4>
+                        <span>الذاريات • 60 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الذاريات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="52" data-name="At-Tur" onclick="playSurah(52)">
+                    <div class="surah-number">52</div>
+                    <div class="surah-info">
+                        <h4>At-Tur</h4>
+                        <span>الطور • 49 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الطور</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="53" data-name="An-Najm" onclick="playSurah(53)">
+                    <div class="surah-number">53</div>
+                    <div class="surah-info">
+                        <h4>An-Najm</h4>
+                        <span>النجم • 62 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">النجم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="54" data-name="Al-Qamar" onclick="playSurah(54)">
+                    <div class="surah-number">54</div>
+                    <div class="surah-info">
+                        <h4>Al-Qamar</h4>
+                        <span>القمر • 55 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القمر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="55" data-name="Ar-Rahman" onclick="playSurah(55)">
+                    <div class="surah-number">55</div>
+                    <div class="surah-info">
+                        <h4>Ar-Rahman</h4>
+                        <span>الرحمن • 78 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الرحمن</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="56" data-name="Al-Waqi&#39;a" onclick="playSurah(56)">
+                    <div class="surah-number">56</div>
+                    <div class="surah-info">
+                        <h4>Al-Waqi'a</h4>
+                        <span>الواقعة • 96 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الواقعة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="57" data-name="Al-Hadid" onclick="playSurah(57)">
+                    <div class="surah-number">57</div>
+                    <div class="surah-info">
+                        <h4>Al-Hadid</h4>
+                        <span>الحديد • 29 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الحديد</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="58" data-name="Al-Mujadila" onclick="playSurah(58)">
+                    <div class="surah-number">58</div>
+                    <div class="surah-info">
+                        <h4>Al-Mujadila</h4>
+                        <span>المجادلة • 22 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">المجادلة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="59" data-name="Al-Hashr" onclick="playSurah(59)">
+                    <div class="surah-number">59</div>
+                    <div class="surah-info">
+                        <h4>Al-Hashr</h4>
+                        <span>الحشر • 24 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الحشر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="60" data-name="Al-Mumtahanah" onclick="playSurah(60)">
+                    <div class="surah-number">60</div>
+                    <div class="surah-info">
+                        <h4>Al-Mumtahanah</h4>
+                        <span>الممتحنة • 13 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الممتحنة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="61" data-name="As-Saff" onclick="playSurah(61)">
+                    <div class="surah-number">61</div>
+                    <div class="surah-info">
+                        <h4>As-Saff</h4>
+                        <span>الصف • 14 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الصف</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="62" data-name="Al-Jumu&#39;ah" onclick="playSurah(62)">
+                    <div class="surah-number">62</div>
+                    <div class="surah-info">
+                        <h4>Al-Jumu'ah</h4>
+                        <span>الجمعة • 11 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الجمعة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="63" data-name="Al-Munafiqun" onclick="playSurah(63)">
+                    <div class="surah-number">63</div>
+                    <div class="surah-info">
+                        <h4>Al-Munafiqun</h4>
+                        <span>المنافقون • 11 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">المنافقون</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="64" data-name="At-Taghabun" onclick="playSurah(64)">
+                    <div class="surah-number">64</div>
+                    <div class="surah-info">
+                        <h4>At-Taghabun</h4>
+                        <span>التغابن • 18 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">التغابن</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="65" data-name="At-Talaq" onclick="playSurah(65)">
+                    <div class="surah-number">65</div>
+                    <div class="surah-info">
+                        <h4>At-Talaq</h4>
+                        <span>الطلاق • 12 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الطلاق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="66" data-name="At-Tahrim" onclick="playSurah(66)">
+                    <div class="surah-number">66</div>
+                    <div class="surah-info">
+                        <h4>At-Tahrim</h4>
+                        <span>التحريم • 12 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">التحريم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="67" data-name="Al-Mulk" onclick="playSurah(67)">
+                    <div class="surah-number">67</div>
+                    <div class="surah-info">
+                        <h4>Al-Mulk</h4>
+                        <span>الملك • 30 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الملك</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="68" data-name="Al-Qalam" onclick="playSurah(68)">
+                    <div class="surah-number">68</div>
+                    <div class="surah-info">
+                        <h4>Al-Qalam</h4>
+                        <span>القلم • 52 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القلم</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="69" data-name="Al-Haqqah" onclick="playSurah(69)">
+                    <div class="surah-number">69</div>
+                    <div class="surah-info">
+                        <h4>Al-Haqqah</h4>
+                        <span>الحاقة • 52 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الحاقة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="70" data-name="Al-Ma&#39;arij" onclick="playSurah(70)">
+                    <div class="surah-number">70</div>
+                    <div class="surah-info">
+                        <h4>Al-Ma'arij</h4>
+                        <span>المعارج • 44 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المعارج</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="71" data-name="Nuh" onclick="playSurah(71)">
+                    <div class="surah-number">71</div>
+                    <div class="surah-info">
+                        <h4>Nuh</h4>
+                        <span>نوح • 28 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">نوح</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="72" data-name="Al-Jinn" onclick="playSurah(72)">
+                    <div class="surah-number">72</div>
+                    <div class="surah-info">
+                        <h4>Al-Jinn</h4>
+                        <span>الجن • 28 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الجن</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="73" data-name="Al-Muzzammil" onclick="playSurah(73)">
+                    <div class="surah-number">73</div>
+                    <div class="surah-info">
+                        <h4>Al-Muzzammil</h4>
+                        <span>المزمل • 20 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المزمل</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="74" data-name="Al-Muddaththir" onclick="playSurah(74)">
+                    <div class="surah-number">74</div>
+                    <div class="surah-info">
+                        <h4>Al-Muddaththir</h4>
+                        <span>المدثر • 56 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المدثر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="75" data-name="Al-Qiyamah" onclick="playSurah(75)">
+                    <div class="surah-number">75</div>
+                    <div class="surah-info">
+                        <h4>Al-Qiyamah</h4>
+                        <span>القيامة • 40 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القيامة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="76" data-name="Al-Insan" onclick="playSurah(76)">
+                    <div class="surah-number">76</div>
+                    <div class="surah-info">
+                        <h4>Al-Insan</h4>
+                        <span>الإنسان • 31 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الإنسان</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="77" data-name="Al-Mursalat" onclick="playSurah(77)">
+                    <div class="surah-number">77</div>
+                    <div class="surah-info">
+                        <h4>Al-Mursalat</h4>
+                        <span>المرسلات • 50 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المرسلات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="78" data-name="An-Naba" onclick="playSurah(78)">
+                    <div class="surah-number">78</div>
+                    <div class="surah-info">
+                        <h4>An-Naba</h4>
+                        <span>النبأ • 40 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">النبأ</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="79" data-name="An-Nazi&#39;at" onclick="playSurah(79)">
+                    <div class="surah-number">79</div>
+                    <div class="surah-info">
+                        <h4>An-Nazi'at</h4>
+                        <span>النازعات • 46 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">النازعات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="80" data-name="Abasa" onclick="playSurah(80)">
+                    <div class="surah-number">80</div>
+                    <div class="surah-info">
+                        <h4>Abasa</h4>
+                        <span>عبس • 42 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">عبس</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="81" data-name="At-Takwir" onclick="playSurah(81)">
+                    <div class="surah-number">81</div>
+                    <div class="surah-info">
+                        <h4>At-Takwir</h4>
+                        <span>التكوير • 29 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">التكوير</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="82" data-name="Al-Infitar" onclick="playSurah(82)">
+                    <div class="surah-number">82</div>
+                    <div class="surah-info">
+                        <h4>Al-Infitar</h4>
+                        <span>الإنفطار • 19 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الإنفطار</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="83" data-name="Al-Mutaffifin" onclick="playSurah(83)">
+                    <div class="surah-number">83</div>
+                    <div class="surah-info">
+                        <h4>Al-Mutaffifin</h4>
+                        <span>المطففين • 36 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المطففين</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="84" data-name="Al-Inshiqaq" onclick="playSurah(84)">
+                    <div class="surah-number">84</div>
+                    <div class="surah-info">
+                        <h4>Al-Inshiqaq</h4>
+                        <span>الإنشقاق • 25 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الإنشقاق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="85" data-name="Al-Buruj" onclick="playSurah(85)">
+                    <div class="surah-number">85</div>
+                    <div class="surah-info">
+                        <h4>Al-Buruj</h4>
+                        <span>البروج • 22 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">البروج</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="86" data-name="At-Tariq" onclick="playSurah(86)">
+                    <div class="surah-number">86</div>
+                    <div class="surah-info">
+                        <h4>At-Tariq</h4>
+                        <span>الطارق • 17 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الطارق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="87" data-name="Al-A&#39;la" onclick="playSurah(87)">
+                    <div class="surah-number">87</div>
+                    <div class="surah-info">
+                        <h4>Al-A'la</h4>
+                        <span>الأعلى • 19 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الأعلى</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="88" data-name="Al-Ghashiyah" onclick="playSurah(88)">
+                    <div class="surah-number">88</div>
+                    <div class="surah-info">
+                        <h4>Al-Ghashiyah</h4>
+                        <span>الغاشية • 26 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الغاشية</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="89" data-name="Al-Fajr" onclick="playSurah(89)">
+                    <div class="surah-number">89</div>
+                    <div class="surah-info">
+                        <h4>Al-Fajr</h4>
+                        <span>الفجر • 30 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الفجر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="90" data-name="Al-Balad" onclick="playSurah(90)">
+                    <div class="surah-number">90</div>
+                    <div class="surah-info">
+                        <h4>Al-Balad</h4>
+                        <span>البلد • 20 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">البلد</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="91" data-name="Ash-Shams" onclick="playSurah(91)">
+                    <div class="surah-number">91</div>
+                    <div class="surah-info">
+                        <h4>Ash-Shams</h4>
+                        <span>الشمس • 15 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الشمس</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="92" data-name="Al-Layl" onclick="playSurah(92)">
+                    <div class="surah-number">92</div>
+                    <div class="surah-info">
+                        <h4>Al-Layl</h4>
+                        <span>الليل • 21 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الليل</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="93" data-name="Ad-Duha" onclick="playSurah(93)">
+                    <div class="surah-number">93</div>
+                    <div class="surah-info">
+                        <h4>Ad-Duha</h4>
+                        <span>الضحى • 11 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الضحى</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="94" data-name="Ash-Sharh" onclick="playSurah(94)">
+                    <div class="surah-number">94</div>
+                    <div class="surah-info">
+                        <h4>Ash-Sharh</h4>
+                        <span>الشرح • 8 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الشرح</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="95" data-name="At-Tin" onclick="playSurah(95)">
+                    <div class="surah-number">95</div>
+                    <div class="surah-info">
+                        <h4>At-Tin</h4>
+                        <span>التين • 8 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">التين</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="96" data-name="Al-Alaq" onclick="playSurah(96)">
+                    <div class="surah-number">96</div>
+                    <div class="surah-info">
+                        <h4>Al-Alaq</h4>
+                        <span>العلق • 19 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">العلق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="97" data-name="Al-Qadr" onclick="playSurah(97)">
+                    <div class="surah-number">97</div>
+                    <div class="surah-info">
+                        <h4>Al-Qadr</h4>
+                        <span>القدر • 5 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القدر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="98" data-name="Al-Bayyinah" onclick="playSurah(98)">
+                    <div class="surah-number">98</div>
+                    <div class="surah-info">
+                        <h4>Al-Bayyinah</h4>
+                        <span>البينة • 8 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">البينة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="99" data-name="Az-Zilzal" onclick="playSurah(99)">
+                    <div class="surah-number">99</div>
+                    <div class="surah-info">
+                        <h4>Az-Zilzal</h4>
+                        <span>الزلزلة • 8 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">الزلزلة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="100" data-name="Al-Adiyat" onclick="playSurah(100)">
+                    <div class="surah-number">100</div>
+                    <div class="surah-info">
+                        <h4>Al-Adiyat</h4>
+                        <span>العاديات • 11 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">العاديات</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="101" data-name="Al-Qari&#39;ah" onclick="playSurah(101)">
+                    <div class="surah-number">101</div>
+                    <div class="surah-info">
+                        <h4>Al-Qari'ah</h4>
+                        <span>القارعة • 11 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">القارعة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="102" data-name="At-Takathur" onclick="playSurah(102)">
+                    <div class="surah-number">102</div>
+                    <div class="surah-info">
+                        <h4>At-Takathur</h4>
+                        <span>التكاثر • 8 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">التكاثر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="103" data-name="Al-Asr" onclick="playSurah(103)">
+                    <div class="surah-number">103</div>
+                    <div class="surah-info">
+                        <h4>Al-Asr</h4>
+                        <span>العصر • 3 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">العصر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="104" data-name="Al-Humazah" onclick="playSurah(104)">
+                    <div class="surah-number">104</div>
+                    <div class="surah-info">
+                        <h4>Al-Humazah</h4>
+                        <span>الهمزة • 9 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الهمزة</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="105" data-name="Al-Fil" onclick="playSurah(105)">
+                    <div class="surah-number">105</div>
+                    <div class="surah-info">
+                        <h4>Al-Fil</h4>
+                        <span>الفيل • 5 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الفيل</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="106" data-name="Quraysh" onclick="playSurah(106)">
+                    <div class="surah-number">106</div>
+                    <div class="surah-info">
+                        <h4>Quraysh</h4>
+                        <span>قريش • 4 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">قريش</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="107" data-name="Al-Ma&#39;un" onclick="playSurah(107)">
+                    <div class="surah-number">107</div>
+                    <div class="surah-info">
+                        <h4>Al-Ma'un</h4>
+                        <span>الماعون • 7 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الماعون</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="108" data-name="Al-Kawthar" onclick="playSurah(108)">
+                    <div class="surah-number">108</div>
+                    <div class="surah-info">
+                        <h4>Al-Kawthar</h4>
+                        <span>الكوثر • 3 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الكوثر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="109" data-name="Al-Kafirun" onclick="playSurah(109)">
+                    <div class="surah-number">109</div>
+                    <div class="surah-info">
+                        <h4>Al-Kafirun</h4>
+                        <span>الكافرون • 6 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الكافرون</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="110" data-name="An-Nasr" onclick="playSurah(110)">
+                    <div class="surah-number">110</div>
+                    <div class="surah-info">
+                        <h4>An-Nasr</h4>
+                        <span>النصر • 3 verses • Medinan</span>
+                    </div>
+                    <div class="surah-arabic">النصر</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="111" data-name="Al-Masad" onclick="playSurah(111)">
+                    <div class="surah-number">111</div>
+                    <div class="surah-info">
+                        <h4>Al-Masad</h4>
+                        <span>المسد • 5 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">المسد</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="112" data-name="Al-Ikhlas" onclick="playSurah(112)">
+                    <div class="surah-number">112</div>
+                    <div class="surah-info">
+                        <h4>Al-Ikhlas</h4>
+                        <span>الإخلاص • 4 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الإخلاص</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="113" data-name="Al-Falaq" onclick="playSurah(113)">
+                    <div class="surah-number">113</div>
+                    <div class="surah-info">
+                        <h4>Al-Falaq</h4>
+                        <span>الفلق • 5 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الفلق</div>
+                </div>
+                <div class="surah-item fade-in" data-surah="114" data-name="An-Nas" onclick="playSurah(114)">
+                    <div class="surah-number">114</div>
+                    <div class="surah-info">
+                        <h4>An-Nas</h4>
+                        <span>الناس • 6 verses • Meccan</span>
+                    </div>
+                    <div class="surah-arabic">الناس</div>
+                </div>            </div>
+        </div>
+    </section>
+
+    <section class="prayer-section" id="prayer">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Prayer Times</h2>
+                <div class="divider"></div>
+                <p>Today's schedule for your spiritual obligations</p>
+            </div>
+
+            <div class="prayer-cards">
+                <div class="prayer-card fade-in">
+                    <div class="prayer-icon">🌅</div>
+                    <div class="prayer-name">Fajr</div>
+                    <div class="prayer-time">4:23 AM</div>
+                </div>
+                <div class="prayer-card fade-in">
+                    <div class="prayer-icon">☀️</div>
+                    <div class="prayer-name">Dhuhr</div>
+                    <div class="prayer-time">12:15 PM</div>
+                </div>
+                <div class="prayer-card fade-in">
+                    <div class="prayer-icon">🌤</div>
+                    <div class="prayer-name">Asr</div>
+                    <div class="prayer-time">3:45 PM</div>
+                </div>
+                <div class="prayer-card fade-in active">
+                    <div class="prayer-icon">🌇</div>
+                    <div class="prayer-name">Maghrib</div>
+                    <div class="prayer-time">6:52 PM</div>
+                </div>
+                <div class="prayer-card fade-in">
+                    <div class="prayer-icon">🌙</div>
+                    <div class="prayer-name">Isha</div>
+                    <div class="prayer-time">8:15 PM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="verse-section" id="verse">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Verse of the Day</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="verse-box fade-in">
+                <div class="verse-arabic" dir="rtl">
+                    وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ
+                </div>
+                <div class="verse-translation">
+                    "And when My servants ask you, [O Muhammad], concerning Me — indeed I am near. I respond to the invocation of the supplicant when he calls upon Me."
+                </div>
+                <div class="verse-ref">Surah Al-Baqarah • Verse 186</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#" class="logo" style="color: white;">
+                        <div class="logo-icon">☪</div>
+                        Eyad for Quran
+                    </a>
+                    <p>Dedicated to spreading the beautiful recitation of the Holy Quran to Muslims worldwide. May Allah accept our efforts and make this a source of reward for all.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#reciters">Reciters</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#surahs">All Surahs</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#prayer">Prayer Times</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#verse">Daily Verses</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Learn</h4>
+                    <ul>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Tajweed Rules</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Quran Tafsir</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Translation</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Memorization</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">About Us</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Contact</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Feedback</a></li>
+                        <li><a href="blob:https://www.kimi.com/a3618b0e-6251-408a-b7e4-c0ee03974b6b#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Eyad for Quran. Built for the Ummah. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="player-wrapper" id="playerWrapper">
+        <div class="container">
+            <div class="player-bar">
+                <div class="player-info">
+                    <h4 id="playerTitle">Select a reciter</h4>
+                    <span id="playerSubtitle">Click any Listen button to start</span>
+                </div>
+                <div class="player-controls">
+                    <button class="control-btn" id="prevBtn" onclick="prevSurah()" disabled="">⏮</button>
+                    <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()" disabled="">▶</button>
+                    <button class="control-btn" id="nextBtn" onclick="nextSurah()" disabled="">⏭</button>
+                </div>
+                <div class="progress-area">
+                    <div class="progress-bar" id="progressBar" onclick="seekAudio(event)">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span>
+                        <span id="totalTime">0:00</span>
+                    </div>
+                </div>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" oninput="setVolume(this.value)">
+                </div>
+                <button class="close-player" onclick="closePlayer()">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const reciters = {
+            alafasy: { name: "Mishary Rashid Alafasy", server: "https://server8.mp3quran.net/afs/" },
+            sudais: { name: "Abdul Rahman Al-Sudais", server: "https://server11.mp3quran.net/sds/" },
+            maher: { name: "Maher Al-Muaiqly", server: "https://server12.mp3quran.net/maher/" },
+            shuraim: { name: "Saud Al-Shuraim", server: "https://server7.mp3quran.net/shur/" },
+            jibreel: { name: "Muhammad Jibreel", server: "https://server10.mp3quran.net/jbrl/" },
+            basit: { name: "Abdul Basit Abdus Samad", server: "https://server7.mp3quran.net/basit/" }
+        };
+
+        let currentAudio = null;
+        let isPlaying = false;
+        let currentReciter = null;
+        let currentSurah = 1;
+        let isLoading = false;
+        let surahList = [];
+
+        const playerWrapper = document.getElementById('playerWrapper');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressBar = document.getElementById('progressBar');
+        const currentTimeEl = document.getElementById('currentTime');
+        const totalTimeEl = document.getElementById('totalTime');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerSubtitle = document.getElementById('playerSubtitle');
+        const toast = document.getElementById('toast');
+
+        // Build surah list from DOM
+        document.querySelectorAll('.surah-item').forEach(item => {
+            surahList.push(parseInt(item.dataset.surah));
+        });
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function padNumber(num) {
+            return num.toString().padStart(3, '0');
+        }
+
+        function getSurahName(num) {
+            const item = document.querySelector(`[data-surah="${num}"]`);
+            return item ? item.dataset.name : `Surah ${num}`;
+        }
+
+        function playReciter(reciterKey, surahNum = 1) {
+            if (isLoading) return;
+
+            const reciter = reciters[reciterKey];
+            if (!reciter) return;
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            isLoading = true;
+            currentReciter = reciterKey;
+            currentSurah = surahNum;
+
+            document.querySelectorAll('.reciter-card').forEach(card => card.classList.remove('active'));
+            document.querySelector(`[data-reciter="${reciterKey}"]`).classList.add('active');
+
+            const btn = document.querySelector(`[data-reciter="${reciterKey}"] .btn-listen`);
+            const btnText = btn.querySelector('.btn-text');
+            btnText.innerHTML = '<span class="loading-spinner"></span> Loading...';
+            btn.classList.add('loading');
+
+            const audioUrl = `${reciter.server}${padNumber(surahNum)}.mp3`;
+
+            currentAudio = new Audio(audioUrl);
+            currentAudio.volume = document.getElementById('volumeSlider').value / 100;
+
+            currentAudio.addEventListener('timeupdate', updateProgress);
+            currentAudio.addEventListener('loadedmetadata', () => {
+                totalTimeEl.textContent = formatTime(currentAudio.duration);
+                isLoading = false;
+                btnText.textContent = '▶ Listen';
+                btn.classList.remove('loading');
+                playerWrapper.classList.add('active');
+                enableControls(true);
+                showToast(`Now playing: ${getSurahName(surahNum)} - ${reciter.name}`);
+            });
+
+            currentAudio.addEventListener('ended', () => {
+                isPlaying = false;
+                updatePlayButton();
+                showToast('Surah completed');
+            });
+
+            currentAudio.addEventListener('error', () => {
+                isLoading = false;
+                btnText.textContent = '▶ Listen';
+                btn.classList.remove('loading');
+                showToast('Audio not available for this reciter/Surah', 'error');
+            });
+
+            currentAudio.play().then(() => {
+                isPlaying = true;
+                updatePlayButton();
+                updatePlayerInfo();
+            }).catch(err => {
+                console.error('Play error:', err);
+                isLoading = false;
+                btnText.textContent = '▶ Listen';
+                btn.classList.remove('loading');
+                showToast('Click play to start audio', 'error');
+                isPlaying = false;
+                updatePlayButton();
+            });
+        }
+
+        function playSurah(surahNum) {
+            if (!currentReciter) {
+                currentReciter = 'alafasy';
+            }
+            playReciter(currentReciter, surahNum);
+
+            document.querySelectorAll('.surah-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-surah="${surahNum}"]`).classList.add('active');
+        }
+
+        function togglePlay() {
+            if (!currentAudio) return;
+
+            if (isPlaying) {
+                currentAudio.pause();
+                isPlaying = false;
+            } else {
+                currentAudio.play();
+                isPlaying = true;
+            }
+            updatePlayButton();
+        }
+
+        function updatePlayButton() {
+            playBtn.textContent = isPlaying ? '⏸' : '▶';
+        }
+
+        function updatePlayerInfo() {
+            if (!currentReciter) return;
+            const reciter = reciters[currentReciter];
+            playerTitle.textContent = getSurahName(currentSurah);
+            playerSubtitle.textContent = reciter ? reciter.name : 'Unknown Reciter';
+        }
+
+        function updateProgress() {
+            if (!currentAudio) return;
+
+            const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+            progressFill.style.width = `${progress}%`;
+            currentTimeEl.textContent = formatTime(currentAudio.currentTime);
+        }
+
+        function seekAudio(event) {
+            if (!currentAudio || !currentAudio.duration) return;
+
+            const rect = progressBar.getBoundingClientRect();
+            const pos = (event.clientX - rect.left) / rect.width;
+            currentAudio.currentTime = pos * currentAudio.duration;
+        }
+
+        function nextSurah() {
+            const currentIndex = surahList.indexOf(currentSurah);
+            if (currentIndex < surahList.length - 1) {
+                playSurah(surahList[currentIndex + 1]);
+            }
+        }
+
+        function prevSurah() {
+            const currentIndex = surahList.indexOf(currentSurah);
+            if (currentIndex > 0) {
+                playSurah(surahList[currentIndex - 1]);
+            }
+        }
+
+        function setVolume(value) {
+            if (currentAudio) {
+                currentAudio.volume = value / 100;
+            }
+        }
+
+        function enableControls(enabled) {
+            playBtn.disabled = !enabled;
+            prevBtn.disabled = !enabled;
+            nextBtn.disabled = !enabled;
+        }
+
+        function closePlayer() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            isPlaying = false;
+            updatePlayButton();
+            playerWrapper.classList.remove('active');
+            document.querySelectorAll('.reciter-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.surah-item').forEach(item => item.classList.remove('active'));
+        }
+
+        function toggleFav(btn) {
+            btn.classList.toggle('active');
+            btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                togglePlay();
+            }
+        });
+    </script>
+
+
+</body></html>
